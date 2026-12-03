@@ -1,1 +1,5 @@
 .DS_Store
+
+# Datos privados: claves de WhatsApp y contactos recibidos
+config/whatsapp.php
+storage/
