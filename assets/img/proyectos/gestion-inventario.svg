@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="Arial, Helvetica, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1917"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+<pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".08"/></pattern></defs>
+<rect width="640" height="280" fill="url(#g)"/><rect width="640" height="280" fill="url(#d)"/>
+<g transform="translate(90 40)"><rect width="250" height="200" rx="8" fill="none" stroke="#fcd34d" stroke-width="5"/>
+<line x1="0" y1="100" x2="250" y2="100" stroke="#fcd34d" stroke-width="5"/>
+<g fill="#d97706" stroke="#78350f" stroke-width="2"><rect x="20" y="45" width="60" height="55"/><rect x="90" y="60" width="50" height="40"/><rect x="150" y="35" width="75" height="65"/>
+<rect x="20" y="140" width="80" height="60"/><rect x="110" y="155" width="55" height="45"/><rect x="175" y="130" width="55" height="70"/></g>
+<g stroke="#fde68a" stroke-width="3"><line x1="50" y1="45" x2="50" y2="62"/><line x1="187" y1="35" x2="187" y2="52"/><line x1="60" y1="140" x2="60" y2="157"/></g></g>
+<g transform="translate(380 120)"><rect width="120" height="80" rx="6" fill="#fbbf24"/><path d="M120 25h45l25 30v25h-70z" fill="#f59e0b"/><rect x="132" y="32" width="30" height="20" rx="3" fill="#1c1917" opacity=".6"/>
+<circle cx="35" cy="85" r="16" fill="#1c1917" stroke="#fde68a" stroke-width="4"/><circle cx="160" cy="85" r="16" fill="#1c1917" stroke="#fde68a" stroke-width="4"/>
+<text x="60" y="47" font-size="14" font-weight="700" fill="#78350f" text-anchor="middle">DESPACHO</text></g>
+</svg>

@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const filtro = btn.dataset.filter;
             let visibles = 0;
+            document.querySelector('#proyectos')?.classList.toggle('gallery-filtrada', filtro !== 'todos');
 
             cards.forEach((card) => {
                 const coincide = filtro === 'todos' || card.dataset.categoria === filtro;
@@ -135,6 +136,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 emptyState.style.display = visibles === 0 ? 'block' : 'none';
             }
         });
+    });
+
+    // Botón "Ver más" de la galería
+    const verMas = document.querySelector('.ver-mas-btn');
+    verMas?.addEventListener('click', () => {
+        const abierto = verMas.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.project-group[data-extra]').forEach((grupo) => {
+            grupo.classList.toggle('is-hidden', abierto);
+        });
+        verMas.setAttribute('aria-expanded', String(!abierto));
+        verMas.innerHTML = abierto ? 'Ver más proyectos &darr;' : 'Ver menos &uarr;';
+        if (abierto) document.querySelector('#proyectos')?.scrollIntoView({ behavior: 'smooth' });
     });
 
     // Brillo que sigue al cursor en las tarjetas

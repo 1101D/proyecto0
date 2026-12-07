@@ -550,8 +550,9 @@ img {
 /* Galería */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    align-items: start;
 }
 
 .project-card {
@@ -601,7 +602,8 @@ img {
 
 .project-thumb {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 7;
+    max-height: 170px;
     overflow: hidden;
     background: var(--bg-alt);
 }
@@ -610,7 +612,7 @@ img {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 40%, rgba(22, 27, 40, 0.95)),
+    background: linear-gradient(180deg, transparent 65%, rgba(22, 27, 40, 0.9)),
                 linear-gradient(120deg, rgba(20, 184, 166, 0.25), rgba(56, 189, 248, 0.15));
     mix-blend-mode: normal;
 }
@@ -1259,4 +1261,211 @@ img {
     .asistente-burbuja-invitacion {
         display: none;
     }
+}
+
+
+/* ===== Tarjetas compactas: se agrandan al pasar el mouse ===== */
+.project-card {
+    z-index: 1;
+}
+
+.project-card .project-thumb {
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.project-card .project-body {
+    padding: 14px 16px;
+}
+
+.project-card .project-body h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.project-card .project-details {
+    display: none;
+}
+
+@media (hover: hover) {
+    .project-card:hover {
+        z-index: 20;
+        overflow: visible;
+        transform: translateY(-4px) scale(1.06);
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .project-card:hover .project-details {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: -1px;
+        right: -1px;
+        padding: 0 16px 16px;
+        background: var(--surface-solid);
+        border: 1px solid rgba(34, 211, 238, 0.6);
+        border-top: 0;
+        border-radius: 0 0 var(--radius) var(--radius);
+        box-shadow: 0 30px 50px -20px rgba(20, 184, 166, 0.55);
+        animation: detalles-in 0.25s ease;
+    }
+
+    .project-card:hover .project-details p {
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+    }
+}
+
+/* En celulares (sin mouse) se muestra todo siempre */
+@media (hover: none) {
+    .project-card .project-details {
+        display: block;
+        margin-top: 10px;
+    }
+}
+
+@keyframes detalles-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Galería en grupos de 6 con título ===== */
+.project-group {
+    margin-bottom: 36px;
+}
+
+.project-group.is-hidden {
+    display: none;
+}
+
+.group-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.group-title span {
+    background: linear-gradient(120deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.project-group .gallery-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+}
+
+.project-group .project-card .project-body {
+    padding: 10px 12px;
+}
+
+.project-group .project-card .project-body h3 {
+    font-size: 0.88rem;
+}
+
+.project-group .project-status,
+.project-group .project-live {
+    top: 8px;
+    padding: 3px 8px;
+    font-size: 0.65rem;
+}
+
+.project-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 120px;
+    height: 100%;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.slot-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.ver-mas-wrap {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.ver-mas-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+}
+
+.ver-mas-btn:hover {
+    border-color: var(--primary);
+}
+
+/* Al filtrar por categoría se ocultan títulos y espacios vacíos */
+.gallery-filtrada .group-title,
+.gallery-filtrada .project-slot,
+.gallery-filtrada .ver-mas-wrap {
+    display: none;
+}
+
+.gallery-filtrada .project-group.is-hidden {
+    display: block;
+}
+
+.gallery-filtrada .project-group {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 1100px) {
+    .project-group .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .project-group .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* En tarjetas chicas en vivo basta con la etiqueta "En vivo" */
+.project-group .project-card.is-live .project-status {
+    display: none;
+}
+
+/* Botones al final de la galería: "Ver más / Ver menos" y "otra página" debajo */
+.ver-mas-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.gallery-filtrada .ver-mas-wrap {
+    display: none;
+}
+
+.paginacion {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.pagina-proyectos {
+    padding-top: 130px;
 }

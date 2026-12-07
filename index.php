@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$perfil    = require __DIR__ . '/data/perfil.php';
-$proyectos = require __DIR__ . '/data/projects.php';
-$asistente = require __DIR__ . '/data/asistente.php';
+require __DIR__ . '/includes/base.php';
 
 $categorias = [
     'todos'    => 'Todos',
@@ -11,19 +9,6 @@ $categorias = [
     'ecommerce' => 'E-commerce',
     'api'      => 'APIs',
 ];
-
-function e(string $valor): string
-{
-    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
-}
-
-function tieneEnlace(string $url): bool
-{
-    return $url !== '' && $url !== '#';
-}
-
-// Los proyectos con demo en vivo van primero y se destacan.
-usort($proyectos, fn ($a, $b) => (int) tieneEnlace($b['demo']) <=> (int) tieneEnlace($a['demo']));
 
 $demosEnVivo = count(array_filter($proyectos, fn ($p) => tieneEnlace($p['demo'])));
 $tecnologias = count(array_unique(array_merge(...array_column($proyectos, 'stack'))));
@@ -141,59 +126,7 @@ $roles = [
                 <?php endforeach; ?>
             </div>
 
-            <div class="gallery-grid">
-                <?php foreach ($proyectos as $proyecto):
-                    $enVivo = tieneEnlace($proyecto['demo']);
-                ?>
-                    <article
-                        class="project-card reveal <?= $enVivo ? 'is-live' : 'is-upcoming' ?>"
-                        data-categoria="<?= e($proyecto['categoria']) ?>"
-                        data-titulo="<?= e($proyecto['titulo']) ?>"
-                        data-descripcion="<?= e($proyecto['descripcion']) ?>"
-                        data-imagen="<?= e($proyecto['imagen']) ?>"
-                        data-stack="<?= e(implode('|', $proyecto['stack'])) ?>"
-                        data-demo="<?= e($proyecto['demo']) ?>"
-                        data-repo="<?= e($proyecto['repo']) ?>"
-                        <?php if (!empty($proyecto['demo_credenciales'])): ?>
-                            data-demo-email="<?= e($proyecto['demo_credenciales']['email']) ?>"
-                            data-demo-password="<?= e($proyecto['demo_credenciales']['password']) ?>"
-                        <?php endif; ?>
-                    >
-                        <div class="project-thumb">
-                            <img src="<?= e($proyecto['imagen']) ?>" alt="<?= e($proyecto['titulo']) ?>" loading="lazy">
-                            <?php if ($enVivo): ?>
-                                <span class="project-live"><span class="pulse-dot"></span> En vivo</span>
-                            <?php endif; ?>
-                            <span class="project-status"><?= e($proyecto['estado']) ?></span>
-                        </div>
-                        <div class="project-body">
-                            <h3><?= e($proyecto['titulo']) ?></h3>
-                            <p><?= e($proyecto['descripcion']) ?></p>
-                            <ul class="stack-list">
-                                <?php foreach ($proyecto['stack'] as $tech): ?>
-                                    <li><?= e($tech) ?></li>
-                                <?php endforeach; ?>
-                            </ul>
-                            <?php if (!empty($proyecto['demo_credenciales'])): ?>
-                                <p class="demo-credentials">
-                                    Demo: <code><?= e($proyecto['demo_credenciales']['email']) ?></code> / <code><?= e($proyecto['demo_credenciales']['password']) ?></code>
-                                </p>
-                            <?php endif; ?>
-                            <div class="project-links">
-                                <?php if ($enVivo): ?>
-                                    <a class="link-primary" href="<?= e($proyecto['demo']) ?>" onclick="event.stopPropagation()" target="_blank" rel="noopener">Probar demo &rarr;</a>
-                                <?php endif; ?>
-                                <?php if (tieneEnlace($proyecto['repo'])): ?>
-                                    <a href="<?= e($proyecto['repo']) ?>" onclick="event.stopPropagation()" target="_blank" rel="noopener">Código &rarr;</a>
-                                <?php endif; ?>
-                                <?php if (!$enVivo && !tieneEnlace($proyecto['repo'])): ?>
-                                    <span class="soon">Próximamente</span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
+            <?php $pagina = 1; require __DIR__ . '/includes/galeria.php'; ?>
 
             <p class="empty-state">No hay proyectos en esta categoría todavía.</p>
         </div>
@@ -224,22 +157,7 @@ $roles = [
     </div>
 </footer>
 
-<div class="modal-overlay">
-    <div class="modal">
-        <button class="modal-close" aria-label="Cerrar">&times;</button>
-        <img src="" alt="">
-        <div class="modal-body">
-            <h3 class="modal-title"></h3>
-            <p class="modal-desc"></p>
-            <ul class="stack-list modal-stack"></ul>
-            <p class="demo-credentials modal-credentials" style="display:none;"></p>
-            <div class="project-links">
-                <a class="modal-demo link-primary" href="#" target="_blank" rel="noopener">Probar demo &rarr;</a>
-                <a class="modal-repo" href="#" target="_blank" rel="noopener">Código &rarr;</a>
-            </div>
-        </div>
-    </div>
-</div>
+<?php require __DIR__ . '/includes/modal.php'; ?>
 
 <div class="asistente">
     <section class="asistente-panel" hidden aria-label="<?= e($asistente['nombre']) ?>">

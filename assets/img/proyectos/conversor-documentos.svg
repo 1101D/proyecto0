@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="Arial, Helvetica, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#042f2e"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+<pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".08"/></pattern></defs>
+<rect width="640" height="280" fill="url(#g)"/><rect width="640" height="280" fill="url(#d)"/>
+<g transform="translate(80 45)"><path d="M0 8a8 8 0 0 1 8-8h130l42 42v140a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f0fdfa"/><path d="M138 0v34a8 8 0 0 0 8 8h34z" fill="#99f6e4"/>
+<rect x="18" y="58" width="144" height="22" fill="#14b8a6"/>
+<g fill="none" stroke="#5eead4" stroke-width="2"><rect x="18" y="58" width="144" height="110"/><line x1="18" y1="102" x2="162" y2="102"/><line x1="18" y1="124" x2="162" y2="124"/><line x1="18" y1="146" x2="162" y2="146"/><line x1="54" y1="58" x2="54" y2="168"/><line x1="90" y1="58" x2="90" y2="168"/><line x1="126" y1="58" x2="126" y2="168"/></g>
+<text x="18" y="38" font-size="15" font-weight="700" fill="#134e4a">ventas.xlsx</text></g>
+<g transform="translate(290 140)" fill="none" stroke="#ccfbf1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><line x1="0" y1="0" x2="70" y2="0"/><polyline points="50,-18 70,0 50,18"/></g>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect x="400" y="38" width="150" height="34" rx="8" fill="#2563eb"/><text x="475" y="61" fill="#fff">WORD .docx</text>
+<rect x="400" y="80" width="150" height="34" rx="8" fill="#16a34a"/><text x="475" y="103" fill="#fff">EXCEL .xlsx</text>
+<rect x="400" y="122" width="150" height="34" rx="8" fill="#dc2626"/><text x="475" y="145" fill="#fff">PDF .pdf</text>
+<rect x="400" y="164" width="150" height="34" rx="8" fill="#f0fdfa"/><text x="475" y="187" fill="#134e4a">CSV .csv</text>
+<rect x="400" y="206" width="150" height="34" rx="8" fill="#fbbf24"/><text x="475" y="229" fill="#422006">JSON .json</text></g>
+</svg>
