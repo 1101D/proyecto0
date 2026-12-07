@@ -53,4 +53,15 @@ return [
         'repo'        => 'https://github.com/1101D/proyecto4',
         'estado'      => 'Demo completa',
     ],
+    [
+        'id'          => 'lector-boletas-ia',
+        'titulo'      => 'Lector de Boletas con IA',
+        'descripcion' => 'Aplicación Laravel integrada con la API de Claude: subes la foto o el PDF de una boleta o factura y la IA extrae la fecha, el comercio, la categoría y el total con salida estructurada. Las boletas quedan en una tabla exportable a Excel, PDF o CSV, con límite diario de lecturas para controlar costos.',
+        'categoria'   => 'webapp',
+        'stack'       => ['Laravel', 'API de Claude (IA)', 'Laravel Excel', 'DomPDF', 'Tailwind CSS'],
+        'imagen'      => 'assets/img/proyectos/lector-boletas-ia.svg',
+        'demo'        => 'https://boletas.dangrares.cl',
+        'repo'        => 'https://github.com/1101D/proyecto5',
+        'estado'      => 'Demo completa',
+    ],
 ];
